@@ -1,2 +1,1 @@
-// Thay file này bằng lan-config.js tải từ Camera Alert PC.
-window.CAMERA_LAN_CONFIG = null;
+window.CAMERA_LAN_CONFIG = {"version":1,"url":"http://192.168.1.4:8769/pair","public":"BIp_201czLEe-FrqiJzOdDXeo_CxIVouUNwtSbmPgfUkcgHyd5uFLs3AvyIWZjBIeqARuXfcSaxJ8Wd6_81ynrk","key":"MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAu-wES8wSAo8yIb3EWCqrEQQtnz7DAyco17IFS4J7FyHsxQ-PnmxgSXD02ES_MbJQILhBZZ18VFDB2lruo_4aPIBEINKch5Fkp-S1VR4i5aFXI9SZlQIYtwQ-I2voF2Svht_MBpL3BOk4_gLTLNKZqWJOTxUB43xlO4AiL8XZ_dthh4TZsHN8AyILkdfLAqQz5XSHSgklzENfA0_vOVy9YYTAKOJhcbGdVUtZ40O2mKvmuFUA4omiCaI07U6MFZP7FJVw-gMOvm8q7vhEj2bZSURtDts2OC2rHf-bvyq_BtS3W43e_eZDWLP_VqebPJHvxMkLDuy9MqndWJPhtWoq4QIDAQAB"};
