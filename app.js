@@ -24,7 +24,7 @@ function status(){
  const pending=allowed&&active&&!!getSaved('ca-pending');
  $('dot').className='dot '+(ready?'good':available?'warn':'');
  $('status').textContent=ready?'Sẵn sàng nhận cảnh báo':pending?'Đang chờ PC xác nhận':!available?'Đang kiểm tra / không hỗ trợ':active&&!allowed?'Chưa cấp quyền thông báo':'Chưa kết nối PC';
- $('statusText').textContent=ready?'Đăng ký đã lưu. Không cần mở app để nhận cảnh báo.':ios&&!standalone?'Mở từ biểu tượng Camera Alert trên màn hình chính.':pending?'Kiểm tra điện thoại đã có trong danh sách PC. Nếu chưa, bấm Bắt đầu để thử lại.':available?'Cùng Wi-Fi với PC, bấm Bắt đầu. Tự kết nối.':'Cần trình duyệt hỗ trợ Web Push qua HTTPS.';
+ $('statusText').textContent=ready?'Đăng ký đã lưu. Không cần mở app để nhận cảnh báo.':ios&&!standalone?'Mở từ biểu tượng Camera Alert trên màn hình chính.':pending?'Kiểm tra điện thoại đã có trong danh sách PC. Nếu chưa, bấm Bắt đầu để thử lại.':available?'Cùng Wi-Fi với PC, bấm Bắt đầu. App tự tìm PC bằng tên đã lưu.':'Cần trình duyệt hỗ trợ Web Push qua HTTPS.';
  $('subscribe').disabled=!available||(ios&&!standalone);$('unsubscribe').disabled=!active;$('ios').hidden=!ios||standalone;renderAuto();
 }
 async function history(){try{const events=await getEvents();if(getSaved('ca-pending')&&events.some(e=>e.kind==='paired'&&e.pair_id===getSaved('ca-pending'))){save('ca-connected','1');forget('ca-pending');forget('ca-needs-pair');}const container=$('events');container.replaceChildren();if(!events.length){const p=document.createElement('p');p.className='empty';p.textContent='Chưa có thông báo.';container.append(p);}
@@ -62,7 +62,8 @@ function privateIP(host){
 function lanConfig(){
  try{
   const c=window.CAMERA_LAN_CONFIG,u=new URL(c.url);
-  if(c.version!==1||u.protocol!=='http:'||!privateIP(u.hostname)||u.port!=='8769'||u.pathname!=='/pair'||u.search||u.hash||u.username||u.password||! /^[A-Za-z0-9_-]{87}$/.test(c.public)||! /^[A-Za-z0-9_-]{350,500}$/.test(c.key))return null;
+  const localName=/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.local\.?$/.test(u.hostname);
+  if(![1,2].includes(c.version)||u.protocol!=='http:'||!(privateIP(u.hostname)||(c.version===2&&localName))||u.port!=='8769'||u.pathname!=='/pair'||u.search||u.hash||u.username||u.password||! /^[A-Za-z0-9_-]{87}$/.test(c.public)||! /^[A-Za-z0-9_-]{350,500}$/.test(c.key))return null;
   return c;
  }catch{return null;}
 }
