@@ -1,2 +1,1 @@
-// Dùng nút Tải cập nhật GitHub trên PC để tạo cấu hình tên máy cố định.
-window.CAMERA_LAN_CONFIG = null;
+window.CAMERA_LAN_CONFIG = {"version":2,"url":"http://desktop-8nrq2v3.local:8769/pair","public":"BH9Uf4ERHTYttQeqVMibRIb548P7UOHBWlERTqZhNxJo3uRrbSPDG1dfaWUMvVfTaSRM1HHeUJ8QZQjTXxOCqlY","key":"MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArckKTxTaLvrnSyDnRknX0JPJ3ixFJGh47SQVp4KryOm8lbs-28udnKxCjdy_lTZO3jLaHtO-os88rlsW_NvglIcU-iTaOzqBV08Dxd55kyJ8vTyJz0x3uhsNLxyqJC4MdycK__C5pUuu0L_pEmMlvVMuMR9uLq3RfSnAhbLlcm_-VZjGV1mL57abmUiO0NYO1tAFpsa13hLKk3WezaFGdTb-GSN-am1vy7mv-rwzvLyTkd_kM75PPNXuXi14oAN76JN_CoPmwpHV8wUM-kXwsF1TvRxswi8j1tk7yFmj7YqY0YLzLHLt2vDB4xe0sFzpGZSjGtVs9TOcMsQTCb5hVwIDAQAB"};
