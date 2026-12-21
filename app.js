@@ -24,7 +24,7 @@ function status(){
  const pending=allowed&&active&&!!getSaved('ca-pending');
  $('dot').className='dot '+(ready?'good':available?'warn':'');
  $('status').textContent=ready?'Sẵn sàng nhận cảnh báo':pending?'Đang chờ PC xác nhận':!available?'Đang kiểm tra / không hỗ trợ':active&&!allowed?'Chưa cấp quyền thông báo':'Chưa kết nối PC';
- $('statusText').textContent=ready?'Đăng ký đã lưu. Không cần mở app để nhận cảnh báo.':ios&&!standalone?'Mở từ biểu tượng Camera Alert trên màn hình chính.':pending?'Kiểm tra điện thoại đã có trong danh sách PC. Nếu chưa, bấm Bắt đầu để thử lại.':available?'Lần đầu: cùng Wi-Fi, PC cho phép kết nối, rồi bấm Bắt đầu.':'Cần trình duyệt hỗ trợ Web Push qua HTTPS.';
+ $('statusText').textContent=ready?'Đăng ký đã lưu. Không cần mở app để nhận cảnh báo.':ios&&!standalone?'Mở từ biểu tượng Camera Alert trên màn hình chính.':pending?'Kiểm tra điện thoại đã có trong danh sách PC. Nếu chưa, bấm Bắt đầu để thử lại.':available?'Cùng Wi-Fi với PC, bấm Bắt đầu. Tự kết nối.':'Cần trình duyệt hỗ trợ Web Push qua HTTPS.';
  $('subscribe').disabled=!available||(ios&&!standalone);$('unsubscribe').disabled=!active;$('ios').hidden=!ios||standalone;renderAuto();
 }
 async function history(){try{const events=await getEvents();if(getSaved('ca-pending')&&events.some(e=>e.kind==='paired'&&e.pair_id===getSaved('ca-pending'))){save('ca-connected','1');forget('ca-pending');forget('ca-needs-pair');}const container=$('events');container.replaceChildren();if(!events.length){const p=document.createElement('p');p.className='empty';p.textContent='Chưa có thông báo.';container.append(p);}
@@ -78,7 +78,7 @@ function renderAuto(){
  $('autoConnect').textContent=autoBusy?'Đang kiểm tra…':started&&ready?'Đã bật nhận cảnh báo':'Bắt đầu';
  $('reconnect').disabled=autoBusy||!available||(ios&&!standalone)||!canPair;
  $('autoText').hidden=canPair||registered||(ios&&!standalone);
- $('autoText').textContent='App chưa có cấu hình Wi-Fi của PC. Kiểm tra lan-config.js trên GitHub.';
+ $('autoText').textContent='Chưa có cấu hình báo nền. Dùng link Wi-Fi trên PC để báo trực tiếp, hoặc cập nhật lan-config.js một lần.';
 }
 async function encryptedEnvelope(c,subscription,name){
  const te=new TextEncoder(), secret=crypto.getRandomValues(new Uint8Array(32)), iv=crypto.getRandomValues(new Uint8Array(12));
@@ -103,7 +103,7 @@ async function begin(force=false){
   if(!force&&currentRegistration()){
     started=true;$('notice').hidden=true;$('settings').open=false;return;
   }
-  if(!c)throw Error('App chưa có cấu hình Wi-Fi của PC.');
+  if(!c)throw Error('Dùng link Wi-Fi trên PC hoặc thiết lập báo nền một lần.');
   const newKey=from64(c.public);
   if(newKey.length!==65||newKey[0]!==4)throw Error('Khóa PC không hợp lệ.');
   if(active){
@@ -120,7 +120,7 @@ async function begin(force=false){
   if(encrypted.length>16000)throw Error('Đăng ký quá lớn.');
   forget('ca-connected');save('ca-pending',envelope.id);const url=c.url+'#'+encrypted;
   $('lanSend').href=url;$('lanSend').hidden=false;
-  note('Đang gửi đăng ký đã mã hóa tới PC. Nếu trang PC chưa tự mở, bấm Gửi sang PC.');
+  note('Đang tự kết nối đến PC…');
   // Top-level navigation avoids a mixed-content cross-origin fetch from HTTPS.
   // If a browser declines asynchronous navigation, the visible link is the fallback.
   location.assign(url);

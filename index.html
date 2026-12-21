@@ -11,11 +11,11 @@
 <div id="notice" role="status" hidden></div>
 <details class="card" id="settings"><summary>Thiết lập</summary>
  <label for="autoName">Tên điện thoại</label><input id="autoName" maxlength="50" autocomplete="off">
- <button id="reconnect" class="secondary" disabled>Ghép lại với PC</button>
+ <button id="reconnect" class="secondary" disabled>Kết nối lại</button>
  <button id="showPair" class="secondary">Ghép thủ công (dự phòng)</button>
  <button id="unsubscribe" class="danger">Tắt nhận cảnh báo</button>
  <p>Chỉ ghép nối lần đầu. Điều khiển giám sát từ PC.</p>
  <details class="card" id="pair" hidden><summary>Ghép nối thủ công (dự phòng)</summary><h2>Ghép nối bằng mã</h2><p>Trên PC, mở Camera Alert và lấy mã ghép nối.</p><label for="code">Mã PC</label><input id="code" placeholder="CA1.…" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="copyPC" class="secondary">Sao chép mã PC</button><label for="name">Tên điện thoại</label><input id="name" maxlength="50" value="Điện thoại"><button id="subscribe" disabled>Bật thông báo và tạo mã</button><div id="returned" hidden><h3>Gửi mã này về PC</h3><p>Quét QR bằng webcam PC, hoặc sao chép / lưu file TXT rồi nhập vào công cụ trên PC.</p><div id="qr"></div><textarea id="returnCode" readonly rows="3"></textarea><div class="buttons"><button id="copy" class="secondary">Sao chép</button><button id="save" class="secondary">Lưu file mã</button></div><button id="done" class="secondary">Đã nhập mã trên PC</button><p>Trên PC bấm Thử cảnh báo ngay. Chỉ khi điện thoại hiện thông báo mới xác nhận đã nhận được.</p></div></details>
 </details>
 <details class="card"><summary>Lịch sử thông báo</summary><div id="events"><p class="empty">Chưa có thông báo.</p></div><button id="clear" class="text">Xóa lịch sử</button></details>
-</main><footer>Camera Alert · V2.2 Easy</footer></body></html>
+</main><footer>Camera Alert · V2.3 Wi-Fi Auto</footer></body></html>
