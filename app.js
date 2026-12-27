@@ -31,6 +31,15 @@ async function encryptedEnvelope(c,subscription,name,purpose='pair'){
  const aes=await crypto.subtle.importKey('raw',secret,{name:'AES-GCM'},false,['encrypt']);
  const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
  const msg={v:1,purpose,public:c.public,id,issued:Date.now(),name,subscription};
+ if(purpose==='live'){
+   let viewer=getSaved('ca-viewer-v1');
+   if(!viewer){
+    viewer=b64(crypto.getRandomValues(new Uint8Array(32)));
+    save('ca-viewer-v1',viewer);
+    if(getSaved('ca-viewer-v1')!==viewer)throw Error('storage');
+   }
+   msg.viewer=viewer;
+ }
  const wrapped=await crypto.subtle.encrypt({name:'RSA-OAEP'},rsa,secret);
  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:te.encode('CameraAlert-LAN-v1')},aes,te.encode(JSON.stringify(msg)));
  const env={v:1,k:b64(new Uint8Array(wrapped)),iv:b64(iv),ct:b64(new Uint8Array(ct))};
