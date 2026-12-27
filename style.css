@@ -12,3 +12,4 @@ h1{margin:42px 0 34px;font-size:29px;letter-spacing:-.9px;text-align:center}
 button{width:100%;max-width:350px;border:none;border-radius:17px;background:#006955;color:white;font:650 19px system-ui;height:62px;cursor:pointer;touch-action:manipulation}
 .on button{background:white;color:#a3332b;border:1px solid #e1c6c2}button:disabled{opacity:.55}
 p{min-height:56px;margin:20px 0 0;color:#496469;line-height:1.5;text-align:center;max-width:350px;overflow-wrap:anywhere}
+#live{color:white;background:#006955;margin-bottom:14px;border:0}#live[hidden]{display:none}.on #action{height:50px;background:transparent;border:0;font-size:16px}

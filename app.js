@@ -25,12 +25,12 @@ function lanConfig(){
   return c;
  }catch{return null;}
 }
-async function encryptedEnvelope(c,subscription,name){
+async function encryptedEnvelope(c,subscription,name,purpose='pair'){
  const te=new TextEncoder(), secret=crypto.getRandomValues(new Uint8Array(32)), iv=crypto.getRandomValues(new Uint8Array(12));
  const rsa=await crypto.subtle.importKey('spki',from64(c.key),{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
  const aes=await crypto.subtle.importKey('raw',secret,{name:'AES-GCM'},false,['encrypt']);
  const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
- const msg={v:1,public:c.public,id,issued:Date.now(),name,subscription};
+ const msg={v:1,purpose,public:c.public,id,issued:Date.now(),name,subscription};
  const wrapped=await crypto.subtle.encrypt({name:'RSA-OAEP'},rsa,secret);
  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:te.encode('CameraAlert-LAN-v1')},aes,te.encode(JSON.stringify(msg)));
  const env={v:1,k:b64(new Uint8Array(wrapped)),iv:b64(iv),ct:b64(new Uint8Array(ct))};
@@ -39,6 +39,7 @@ async function encryptedEnvelope(c,subscription,name){
 let reg=null,active=null,busy=false,version=0;
 const action=$('action');
 function draw(label,button,info='',disabled=false){
+ $('live').hidden=!(label==='Đã kết nối' && lanConfig() && keyMatches(lanConfig()));
  $('state').textContent=label;
  action.textContent=button;
  action.disabled=busy||disabled;
@@ -93,7 +94,7 @@ function navigate(url){location.assign(url)}
 action.onclick=async()=>{
  if(busy||action.disabled||!reg)return;
  const disconnect=action.textContent==='Ngắt kết nối';
- busy=true;++version;action.disabled=true;
+ $('live').hidden=true;busy=true;++version;action.disabled=true;
  $('state').textContent=disconnect?'Đang ngắt…':'Đang kết nối…';
  $('note').textContent='';
  let error='';
@@ -132,3 +133,16 @@ async function init(){
 window.addEventListener('pageshow',()=>void sync());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)void sync()});
 void init();
+$('live').onclick=async()=>{
+ if(busy||!registered())return;
+ const c=lanConfig();
+ if(!c||!keyMatches(c))return;
+ busy=true;action.disabled=true;$('live').disabled=true;
+ try{
+  const env=await encryptedEnvelope(c,active.toJSON(),'Camera Alert','live');
+  const url=new URL('/live',c.url);
+  url.hash=env.encoded;
+  navigate(url.href);
+ }catch{$('note').textContent='Không mở được. Kiểm tra Wi-Fi và PC.'}
+ finally{busy=false;action.disabled=false;$('live').disabled=false}
+};

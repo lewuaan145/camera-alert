@@ -1,6 +1,6 @@
 importScripts('./db.js');
-const CACHE='camera-alert-v35-one-button-1';
-const ASSETS=['./','./index.html','./style.css?v=35','./app.js?v=35','./db.js','./lan-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='camera-alert-v35-live-1';
+const ASSETS=['./','./index.html','./style.css?v=350','./app.js?v=350','./db.js','./lan-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('camera-alert-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{if(event.request.method!=='GET'||new URL(event.request.url).origin!==self.location.origin||!event.request.url.startsWith(self.registration.scope))return;event.respondWith(fetch(event.request).catch(async()=>await caches.match(event.request)|| (event.request.mode==='navigate'?await caches.match('./'):Response.error())));});

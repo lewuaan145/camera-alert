@@ -8,16 +8,17 @@
 <title>Camera Alert</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<link rel="stylesheet" href="./style.css?v=35">
+<link rel="stylesheet" href="./style.css?v=350">
 <script defer src="./db.js"></script>
 <script defer src="./lan-config.js"></script>
-<script defer src="./app.js?v=35"></script>
+<script defer src="./app.js?v=350"></script>
 </head>
 <body><main>
 <header><img src="./icon-192.png" width="34" height="34" alt="">Camera Alert</header>
 <section>
 <div class="signal" aria-hidden="true"><span></span></div>
 <h1 role="status" id="state">Đang kiểm tra…</h1>
+<button id="live" hidden>Xem trực tiếp</button>
 <button id="action" disabled>Kết nối</button>
 <p role="alert" id="note"></p>
 </section>
