@@ -31,7 +31,7 @@ async function encryptedEnvelope(c,subscription,name,purpose='pair'){
  const aes=await crypto.subtle.importKey('raw',secret,{name:'AES-GCM'},false,['encrypt']);
  const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
  const msg={v:1,purpose,public:c.public,id,issued:Date.now(),name,subscription};
- if(purpose==='live'){
+ {
    let viewer=getSaved('ca-viewer-v1');
    if(!viewer){
     viewer=b64(crypto.getRandomValues(new Uint8Array(32)));
